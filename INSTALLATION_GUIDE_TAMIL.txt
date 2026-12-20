@@ -1,0 +1,111 @@
+VAVUNIYA MATRIMONY – GOOGLE SHEETS + GOOGLE DRIVE + WHATSAPP
+Version 1.1.0
+===============================================================
+
+WHAT THIS VERSION DOES
+----------------------
+1. Supabase / database storage has been removed from the application submission flow.
+2. When the applicant presses Submit, the application details are saved to Google Sheets.
+3. The applicant's photo and horoscope file are saved to a private Google Drive folder.
+4. After a successful save, the WhatsApp button becomes available.
+5. Pressing that button opens WhatsApp to +94 75 703 9823 with the application details and Google Drive file links prefilled.
+6. The user must press Send in WhatsApp. WhatsApp Cloud API is NOT used.
+
+IMPORTANT WHATSAPP LIMITATION
+-----------------------------
+WhatsApp Click-to-Chat cannot send a message automatically and cannot attach local files automatically. This version first saves the files to Drive, then includes their Drive links in the WhatsApp message. The applicant/operator presses Send manually. Drive files are private; the recipient must have Google Drive access to open them. Do not make private applicant documents public unless you deliberately accept that privacy risk.
+
+FILE SIZE
+---------
+Each file: maximum 1.5 MB. Both files together: maximum 3 MB.
+This is deliberately limited to fit Vercel serverless request size constraints after Base64 encoding.
+Accepted horoscope: PDF, JPG, PNG. Accepted photo: JPG, PNG.
+
+PART A – CREATE GOOGLE SHEET AND DRIVE FOLDER
+---------------------------------------------
+1. Sign in to the Google account that should own the applications.
+2. Open https://script.google.com/ and create a New project.
+3. In this ZIP, open google_apps_script/Code.gs and copy all code into the Apps Script editor, replacing the default code.
+4. In Apps Script, open Project Settings (gear icon) > Script Properties > Add script property:
+   Property: APP_SECRET
+   Value: உங்களால் உருவாக்கப்படும் நீளமான ரகசிய குறியீடு (APP_SECRET)
+5. Save the project.
+6. From the function selector choose setupVavuniyaMatrimony and click Run.
+7. Approve the Google permissions. This creates the Google Sheet "Vavuniya Matrimony Applications" and the Drive folder "Vavuniya Matrimony Applications".
+8. Open the created spreadsheet and confirm that the "Applications" tab and headings exist.
+
+PART B – DEPLOY APPS SCRIPT AS WEB APP
+--------------------------------------
+1. In Apps Script click Deploy > New deployment.
+2. Select type: Web app.
+3. Description: Vavuniya Matrimony Form Receiver.
+4. Execute as: Me.
+5. Who has access: Anyone.
+6. Click Deploy and complete authorization.
+7. Copy the Web app URL ending in /exec. Do not use the /dev test URL.
+8. Keep the URL private; only put it in Vercel Environment Variables.
+
+PART C – SET VERCEL ENVIRONMENT VARIABLES
+-----------------------------------------
+In Vercel Dashboard > Project > Settings > Environment Variables add:
+
+GOOGLE_APPS_SCRIPT_URL
+Value: paste the Web App URL ending /exec
+
+GOOGLE_APPS_SCRIPT_SECRET
+Value: உங்களால் உருவாக்கப்படும் நீளமான ரகசிய குறியீடு (APP_SECRET)
+
+Save both variables. Then go to Deployments and redeploy the latest deployment so the variables take effect.
+
+PART D – UPLOAD WEBSITE SOURCE TO VERCEL
+----------------------------------------
+1. Extract this ZIP.
+2. Upload the contents inside vm_online_work to your GitHub repository (or deploy using Vercel CLI).
+3. Import/update the project in Vercel.
+4. Framework preset: Other. No build command is required.
+5. Deploy.
+6. Test using a real sample application with small test files.
+
+HOW TO TEST
+-----------
+1. Open the Vercel website URL.
+2. Fill all required fields and select a JPG/PNG photo and PDF/JPG/PNG horoscope (each <=1.5 MB).
+3. Press Submit.
+4. Wait for the success message. The application should appear as a new row in Google Sheets; a folder named with its application number should appear in Google Drive containing both files.
+5. Press the WhatsApp button. WhatsApp opens with the application details and Drive links. Press Send manually.
+6. Open the links while signed in to the Google account that owns the Drive files.
+
+SECURITY / PRIVACY
+------------------
+- Applicant files remain private in Google Drive; this is intentional for personal documents.
+- Only the Google account owner and people explicitly granted Drive access can open the files.
+- Do not publish the spreadsheet or Drive folder publicly.
+- Do not share APP_SECRET or the Apps Script URL publicly.
+- Google Apps Script Web App is publicly reachable as an endpoint, but checks the shared secret before accepting data. For production public launches, consider adding rate limiting and abuse monitoring.
+- If you change/redeploy Apps Script code, create a new deployment version or edit the existing deployment to use the new version.
+
+TROUBLESHOOTING
+---------------
+"Google Sheets is not configured yet": GOOGLE_APPS_SCRIPT_URL or GOOGLE_APPS_SCRIPT_SECRET is missing in Vercel, or the project was not redeployed.
+"Unauthorized request": Script Properties APP_SECRET does not exactly match Vercel GOOGLE_APPS_SCRIPT_SECRET.
+"Applications sheet is missing": run setupVavuniyaMatrimony() in Apps Script.
+"Google Apps Script did not return valid JSON": confirm you deployed as Web App, Execute as Me, access Anyone, and used the /exec URL.
+Drive links cannot be opened: sign in to the Google account that owns the files, or explicitly share the individual file with the intended recipient.
+
+WHATSAPP NUMBER
+---------------
+Configured recipient: +94 75 703 9823 (Sri Lanka number 0757039823).
+
+The existing form layout and field names are retained. The father-name field label is "தந்தையின் பெயர்".
+
+
+புதிய v1.2.0 ஒருங்கிணைப்பு:
+- MasterData என்ற புதிய Sheet உருவாகும். Online விண்ணப்பங்கள் MasterData-க்கும் அனுப்பப்படும்.
+- Windows App-க்கான /api/desktop endpoint சேர்க்கப்பட்டுள்ளது.
+- Vercel-ல் GOOGLE_APPS_SCRIPT_URL மற்றும் GOOGLE_APPS_SCRIPT_SECRET அமைக்கவும்.
+- Apps Script Script Properties-ல் APP_SECRET அதே மதிப்பாக இருக்க வேண்டும்.
+- Apps Script-ல் setupVavuniyaMatrimony-ஐ மீண்டும் Run செய்து MasterData tab உருவானதை உறுதிப்படுத்தவும்.
+- Apps Script deployment-ஐ புதிய version ஆக Deploy > Manage deployments > Edit > New version செய்து Deploy செய்யவும்.
+- Vercel-ல் புதிய ZIP-இன் vm_online_work கோப்புகளை deploy செய்து redeploy செய்யவும்.
+
+பாதுகாப்பு: பழைய ZIP-ல் இருந்த மாதிரி ரகசிய மதிப்பு இனி பயன்படுத்த வேண்டாம். புதிய random secret உருவாக்கி Apps Script மற்றும் Vercel இரண்டிலும் ஒரே மதிப்பை வைக்கவும்.

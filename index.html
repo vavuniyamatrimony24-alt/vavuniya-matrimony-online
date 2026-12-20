@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#7b2445" />
+  <meta name="description" content="Vavuniya Matrimony online application form" />
+  <title>Vavuniya Matrimony | Online Application</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">♥</div>
+    <div>
+      <div class="brand-name">VAVUNIYA MATRIMONY</div>
+      <div class="brand-subtitle">Online Registration / இணைய விண்ணப்பம்</div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="intro-card">
+      <p class="eyebrow">MATRIMONY REGISTRATION</p>
+      <h1>Online Application Form</h1>
+      <p>உங்கள் தகவல்களைச் சரியாக நிரப்பி விண்ணப்பத்தைச் சமர்ப்பிக்கவும். நட்சத்திரம், ராசி மற்றும் முகவரி விவரங்களைச் சரிபார்க்கவும்.</p>
+      <p class="required-note"><span>*</span> Required fields / கட்டாயமானவை</p>
+    </section>
+
+    <form id="applicationForm" novalidate>
+      <section class="form-card">
+        <div class="section-heading"><span>01</span><div><h2>Personal Information</h2><p>தனிப்பட்ட தகவல்கள்</p></div></div>
+        <div class="field-grid">
+          <label class="field full"><span>1. Phone Number / தொலைபேசி எண் <b>*</b></span><input name="phone_number" type="tel" autocomplete="tel" placeholder="e.g. +94771234567" required maxlength="25" /><small>Include country code for international numbers.</small></label>
+          <label class="field full"><span>2. Full Name (Father Name with Your Name) / முழுப்பெயர் <b>*</b></span><input name="full_name" required maxlength="180" /></label>
+          <label class="field"><span>3. Gender / பாலினம் <b>*</b></span><select name="gender" required><option value="">Select / தெரிவுசெய்க</option><option>Male</option><option>Female</option></select></label>
+          <label class="field"><span>4. Marital Status / திருமணநிலை <b>*</b></span><select name="marital_status" required><option value="">Select / தெரிவுசெய்க</option><option>Never Married</option><option>Divorced</option></select></label>
+          <label class="field"><span>5. Date of Birth / பிறந்த திகதி <b>*</b></span><input name="date_of_birth" type="date" required /></label>
+          <label class="field"><span>6. Birth Time / பிறந்த நேரம் <b>*</b></span><input name="birth_time" type="time" required /></label>
+          <label class="field"><span>7. Caste / ஜாதி <b>*</b></span><input name="caste" required maxlength="100" /></label>
+          <label class="field"><span>8. Religion / மதம் <b>*</b></span><select name="religion" required><option value="">Select / தெரிவுசெய்க</option><option>Hindu</option><option>Christians</option><option>Muslim</option><option>Non RC</option><option>Other</option></select></label>
+          <label class="field"><span>9. Sun Sign / ராசி <b>*</b></span><select name="rasi" id="rasi" required><option value="">Select Rasi / ராசியைத் தெரிவுசெய்க</option></select></label>
+          <label class="field"><span>10. Moon Sign / நட்சத்திரம் <b>*</b></span><select name="nakshatra" id="nakshatra" required><option value="">Select Nakshatra / நட்சத்திரத்தைத் தெரிவுசெய்க</option></select></label>
+          <label class="field"><span>11. Education / கல்வித்தகைமை <b>*</b></span><input name="education" required maxlength="180" /></label>
+          <label class="field"><span>12. Occupation / தொழில் <b>*</b></span><input name="occupation" required maxlength="180" /></label>
+          <label class="field"><span>13. Height / உயரம் <b>*</b></span><input name="height" required maxlength="40" placeholder="e.g. 5 ft 6 in" /></label>
+          <label class="field"><span>14. Weight / நிறை <b>*</b></span><input name="weight" required maxlength="40" placeholder="e.g. 65 kg" /></label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-heading"><span>02</span><div><h2>Birth & Present Address</h2><p>பிறந்த இடம் மற்றும் தற்போது வசிக்கும் இடம்</p></div></div>
+        <div class="field-grid">
+          <label class="field"><span>15. Birth Place / பிறந்த இடம் <b>*</b></span><input name="birth_place" required maxlength="160" /></label>
+          <label class="field"><span>Birth Country / பிறந்த நாடு <b>*</b></span><select name="birth_country" id="birthCountry" required><option value="">Select country / நாட்டைத் தெரிவுசெய்க</option></select></label>
+          <div class="field full"><span>16. Present Country / தற்போது வசிக்கும் நாடு <b>*</b></span><div class="choice-row"><label class="choice"><input type="radio" name="present_country_type" value="Sri Lanka" checked /><span>Sri Lanka / இலங்கை</span></label><label class="choice"><input type="radio" name="present_country_type" value="Foreign Country" /><span>Foreign Country / வெளிநாடு</span></label></div></div>
+          <label class="field" id="districtField"><span>District / மாவட்டம் <b>*</b></span><select name="present_district" id="presentDistrict"><option value="">Select District / மாவட்டத்தைத் தெரிவுசெய்க</option></select></label>
+          <label class="field hidden" id="foreignCountryField"><span>Foreign Country / வெளிநாடு <b>*</b></span><select name="present_foreign_country" id="presentForeignCountry"><option value="">Select Country / நாட்டைத் தெரிவுசெய்க</option></select></label>
+          <label class="field full"><span>Present Address / தற்போது வசிக்கும் முகவரி <b>*</b></span><textarea name="present_address" rows="3" required maxlength="500"></textarea></label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-heading"><span>03</span><div><h2>Family Information</h2><p>குடும்ப விபரங்கள்</p></div></div>
+        <div class="field-grid">
+          <label class="field"><span>17. தந்தையின் பெயர் <b>*</b></span><input name="gandharvan_name" required maxlength="180" /></label>
+          <label class="field"><span>18. தாயின் பெயர் <b>*</b></span><input name="mother_name" required maxlength="180" /></label>
+          <label class="field full"><span>19. Family Information / குடும்பத்தினரின் எண்ணிக்கை</span><textarea name="family_information" rows="3" maxlength="1500" placeholder="Family members and details / குடும்ப விபரங்கள்"></textarea></label>
+          <label class="field full"><span>20. சகோதரர்கள் விவரம் <b>*</b></span><textarea name="siblings_information" rows="3" required maxlength="1500"></textarea></label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-heading"><span>04</span><div><h2>Partner Expectations</h2><p>எதிர்பார்ப்புகள்</p></div></div>
+        <div class="field-grid">
+          <label class="field full"><span>21. General Requirement / எதிர்பார்ப்பு <b>*</b></span><select name="general_requirement" required><option value="">Select / தெரிவுசெய்க</option><option value="Local">Local / உள்நாடு</option><option value="Foreign">Foreign / வெளிநாடு</option><option value="Any">Any / எதுவாயினும்</option></select></label>
+          <label class="field full"><span>22. Requirement / எதிர்பார்ப்பு <b>*</b></span><textarea name="requirement_details" rows="4" required maxlength="2000"></textarea></label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-heading"><span>05</span><div><h2>Documents</h2><p>ஆவணங்கள்</p></div></div>
+        <div class="field-grid">
+          <label class="field full upload-field"><span>23. Horoscope / Chart / ஜாதகம் <b>*</b></span><input id="horoscope" name="horoscope" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required /><small>PDF, JPG, JPEG or PNG. Maximum 10 MB.</small><div class="file-name" id="horoscopeName">No file selected</div></label>
+          <label class="field full upload-field"><span>24. Photo / புகைப்படம் <b>*</b></span><input id="photo" name="photo" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required /><small>JPG, JPEG or PNG. Maximum 10 MB.</small><div class="file-name" id="photoName">No file selected</div><img id="photoPreview" class="photo-preview hidden" alt="Selected photo preview" /></label>
+        </div>
+      </section>
+
+      <div class="privacy-note"><strong>Privacy / தனியுரிமை</strong><p>உங்கள் விண்ணப்பத் தகவல்கள் Vavuniya Matrimony நிர்வாகத்தால் மட்டுமே பரிசீலிக்கப்படும். மற்ற பயனர்களுக்கு விண்ணப்ப விவரங்கள் அல்லது பதிவேற்றிய கோப்புகள் காட்டப்படாது.</p></div>
+      <div class="honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="submit-card"><p id="formMessage" role="status" aria-live="polite"></p><button id="submitButton" type="submit"><span class="button-label">Submit Application / விண்ணப்பத்தைச் சமர்ப்பிக்கவும்</span><span class="spinner hidden" aria-hidden="true"></span></button><a id="whatsappNotify" class="whatsapp-notify hidden" href="#" target="_blank" rel="noopener noreferrer">Send application details and Drive links to WhatsApp / விண்ணப்ப விபரங்களை WhatsApp-க்கு அனுப்பவும்</a><small>By submitting, you confirm that the information provided is correct.</small><small id="whatsappHelp" class="hidden">WhatsApp திறந்ததும் சரியான எண்ணைச் சரிபார்த்து Send பொத்தானை அழுத்தவும். API தேவையில்லை; நீங்கள் நேரடியாக அனுப்புகிறீர்கள்.</small></div>
+    </form>
+    <footer>© <span id="year"></span> Vavuniya Matrimony. All rights reserved.</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

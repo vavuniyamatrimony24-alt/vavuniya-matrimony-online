@@ -1,0 +1,12 @@
+{
+  "name": "vavuniya-matrimony-online-application",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Vavuniya Matrimony public online application form for Vercel",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0"
+  }
+}

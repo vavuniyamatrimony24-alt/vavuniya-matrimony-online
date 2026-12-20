@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "functions": {
+    "api/submit.js": {
+      "maxDuration": 30
+    },
+    "api/desktop.js": {
+      "maxDuration": 30
+    }
+  }
+}
